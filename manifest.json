@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce Debug Log Tool",
+  "description": "View, search, download, and analyze Salesforce debug logs using the current logged-in Salesforce session.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.salesforce.com/*",
+    "*://*.my.salesforce.com/*",
+    "*://*.force.com/*",
+    "*://*.visualforce.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.salesforce.com/*",
+        "*://*.my.salesforce.com/*",
+        "*://*.force.com/*",
+        "*://*.visualforce.com/*"
+      ],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
